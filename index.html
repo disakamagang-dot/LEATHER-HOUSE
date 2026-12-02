@@ -60,6 +60,59 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "LocalBusiness",
+        "@id": "https://tas-kulit.vercel.app/#localbusiness",
+        "name": "Leather House",
+        "url": "https://tas-kulit.vercel.app/",
+        "image": "https://tas-kulit.vercel.app/assets/images/craftsmanship.jpg",
+        "telephone": "+62-821-3108-7971",
+        "priceRange": "Rp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "ID"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://tas-kulit.vercel.app/"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "Koleksi Tas Kulit Leather House",
+        "image": "https://tas-kulit.vercel.app/assets/images/craftsmanship.jpg",
+        "description": "Tas kulit elegan untuk kerja dan aktivitas harian: Tote Bag, Sling Bag, Work Bag, Backpack, dan Dompet Kulit.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Leather House"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "3"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "IDR",
+          "lowPrice": "250000",
+          "highPrice": "1500000",
+          "offerCount": "6",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
         "@type": "Organization",
         "@id": "https://leatherhouse.id/#organization",
         "name": "Leather House",
@@ -452,6 +505,31 @@
               menanyakan ketersediaan stok, harga, dan estimasi pengiriman.
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proses Pemesanan (Section Baru) -->
+    <section class="section section-beige">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PROSES PEMESANAN</span>
+          <h2>Mudah, Cepat, dan Terpercaya</h2>
+          <p>Tiga langkah praktis untuk mendapatkan tas kulit pilihan Anda.</p>
+        </div>
+        <div class="cards-grid-3">
+          <article class="value-card">
+            <h3>1. Pilih Model &amp; Konsultasi</h3>
+            <p>Jelajahi katalog kami lalu diskusikan kebutuhan ukuran, warna, atau custom melalui WhatsApp.</p>
+          </article>
+          <article class="value-card">
+            <h3>2. Konfirmasi &amp; Pengemasan</h3>
+            <p>Tim kami memeriksa detail kualitas produk dan mengemasnya rapi dengan dust bag pelindung.</p>
+          </article>
+          <article class="value-card">
+            <h3>3. Pengiriman Aman</h3>
+            <p>Pesanan dikirim ke alamat Anda dengan pelacakan resi hingga tiba di tangan Anda.</p>
+          </article>
         </div>
       </div>
     </section>
