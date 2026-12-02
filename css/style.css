@@ -975,8 +975,19 @@ h3 {
   opacity: 0.82;
 }
 
+.footer-bottom a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(243, 232, 218, 0.45);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
 .footer-bottom a:hover {
-  color: var(--tan);
+  background-color: var(--beige);
+  color: var(--primary-dark);
+  border-color: var(--beige);
 }
 
 /* Responsive */
