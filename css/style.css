@@ -966,9 +966,17 @@ h3 {
 
 .footer-bottom {
   padding-top: 24px;
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   font-size: 0.86rem;
-  opacity: 0.75;
+  opacity: 0.82;
+}
+
+.footer-bottom a:hover {
+  color: var(--tan);
 }
 
 /* Responsive */
