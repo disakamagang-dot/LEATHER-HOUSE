@@ -967,10 +967,10 @@ h3 {
 .footer-bottom {
   padding-top: 24px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 20px;
   font-size: 0.86rem;
   opacity: 0.82;
 }
