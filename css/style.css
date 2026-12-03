@@ -1012,6 +1012,15 @@ main {
 }
 
 /* Article Table & Author Box */
+.article-featured-img figcaption {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
 .article-table {
   width: 100%;
   border-collapse: collapse;
