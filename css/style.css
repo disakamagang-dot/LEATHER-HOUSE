@@ -1054,7 +1054,7 @@ main {
 /* 2-Column Article Layout (Sidebar Kiri + Konten Kanan) */
 .article-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 48px;
   align-items: start;
 }
