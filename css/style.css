@@ -1012,6 +1012,14 @@ main {
 }
 
 /* Article Table & Author Box */
+.article-featured-img {
+  border: none !important;
+}
+
+.article-featured-img img {
+  border-radius: var(--radius-md);
+}
+
 .article-featured-img figcaption {
   padding: 8px 0 0;
   font-size: 0.86rem;
