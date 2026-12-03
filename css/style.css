@@ -1011,6 +1011,61 @@ main {
   transform: translateY(0);
 }
 
+/* Article Table & Author Box */
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.article-table th,
+.article-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-table th {
+  background-color: var(--beige);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.author-box {
+  margin-top: 36px;
+  padding: 24px;
+  background-color: var(--beige);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.author-box h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.article-cta-box {
+  margin: 32px 0;
+  padding: 28px;
+  background-color: var(--primary-dark);
+  color: var(--cream);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.article-cta-box h3 {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.article-cta-box p {
+  color: var(--beige);
+  margin-bottom: 18px;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .cards-grid {
