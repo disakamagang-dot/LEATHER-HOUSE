@@ -1231,12 +1231,15 @@ main {
     padding: 24px;
   }
 }
+
+@media (max-width: 768px) {
   .article-layout {
     grid-template-columns: 1fr;
   }
   .article-sidebar {
     position: static;
   }
+}
 
 .article-table {
   width: 100%;
