@@ -140,8 +140,17 @@ h3 {
 
 .section-header {
   text-align: center;
-  max-width: 640px;
-  margin: 0 auto 52px;
+  max-width: 660px;
+  margin: 0 auto 56px;
+}
+
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background-color: var(--tan);
+  margin: 16px auto 0;
 }
 
 .section-header p {
@@ -481,8 +490,8 @@ h3 {
 
 /* Page Hero (Subpages) */
 .page-hero {
-  padding: 72px 0 56px;
-  background-color: var(--beige);
+  padding: 80px 0 64px;
+  background: linear-gradient(180deg, var(--beige) 0%, var(--cream) 100%);
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
@@ -526,7 +535,8 @@ h3 {
 
 .value-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  border-color: var(--tan);
+  box-shadow: var(--shadow-hover);
 }
 
 .value-icon {
@@ -576,6 +586,7 @@ h3 {
 
 .product-card:hover {
   transform: translateY(-4px);
+  border-color: var(--tan);
   box-shadow: var(--shadow-hover);
 }
 
