@@ -1054,9 +1054,30 @@ main {
 /* 2-Column Article Layout (Sidebar Kiri + Konten Kanan) */
 .article-layout {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 48px;
   align-items: start;
+}
+
+.sidebar-consult-box {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: var(--primary-dark);
+  color: var(--cream);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.sidebar-consult-box h4 {
+  color: var(--white);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.sidebar-consult-box p {
+  font-size: 0.85rem;
+  color: var(--beige);
+  margin-bottom: 14px;
 }
 
 .article-sidebar {
