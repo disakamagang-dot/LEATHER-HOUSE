@@ -990,7 +990,16 @@ h3 {
   border-color: var(--beige);
 }
 
-/* Scroll Reveal Animation */
+/* Scroll Reveal & Page Load Animation */
+main {
+  animation: pageFadeIn 0.55s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(22px);

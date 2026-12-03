@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(waBtn);
   }
 
-  // 9. Animasi Scroll Reveal (muncul halus saat elemen masuk layar)
-  const revealTargets = document.querySelectorAll('.value-card, .product-card, .gallery-item, .section-header, .faq-item');
+  // 9. Animasi Scroll Reveal (muncul halus saat elemen masuk layar di semua halaman)
+  const revealTargets = document.querySelectorAll('.value-card, .product-card, .gallery-item, .section-header, .faq-item, .split-media, .split-content, .info-card, .contact-form, .cta-banner, .article-featured-img');
   if (revealTargets.length && 'IntersectionObserver' in window) {
     revealTargets.forEach((el) => el.classList.add('reveal'));
     const observer = new IntersectionObserver((entries, obs) => {
