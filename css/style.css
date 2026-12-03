@@ -1013,11 +1013,12 @@ main {
 
 /* Article Table & Author Box */
 .article-featured-img figcaption {
-  padding: 10px 14px;
-  font-size: 0.85rem;
+  padding: 8px 0 0;
+  font-size: 0.86rem;
+  font-style: italic;
   color: var(--muted);
-  background-color: var(--white);
-  border-top: 1px solid var(--border);
+  background: transparent;
+  border-top: none;
   text-align: center;
 }
 
