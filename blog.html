@@ -60,8 +60,33 @@
 
     <section class="section section-cream">
       <div class="container">
-                <div class="cards-grid">
-          <article class="product-card">
+        <!-- Featured Article -->
+        <article class="blog-featured">
+          <div class="blog-featured-media">
+            <img src="assets/images/craftsmanship.jpg" alt="Jasa tas kulit custom Malang sesuai desain">
+          </div>
+          <div class="blog-featured-body">
+            <span class="eyebrow">ARTIKEL UNGGULAN • TAS CUSTOM</span>
+            <h2 style="font-size: 2rem; margin-bottom: 12px;">Jasa Tas Kulit Custom Malang untuk Pesan Tas Sesuai Desain, Logo, dan Ukuran</h2>
+            <p style="color: var(--muted); margin-bottom: 20px;">Layanan pembuatan tas berbahan kulit sesuai desain, logo, warna, ukuran, dan kebutuhan pemesan satuan maupun partai.</p>
+            <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 20px;">Oleh Rohmatul Ummah • 3 Desember 2026</div>
+            <a href="blog/tas-kulit-custom-malang.html" class="btn btn-primary">Baca Selengkapnya</a>
+          </div>
+        </article>
+
+        <!-- Category Navigation & Search -->
+        <div class="blog-controls">
+          <div class="filter-bar" style="margin-bottom: 0; justify-content: flex-start;" role="group" aria-label="Kategori Artikel">
+            <button class="filter-btn active" data-blog-filter="all">Semua</button>
+            <button class="filter-btn" data-blog-filter="custom">Tas Custom</button>
+            <button class="filter-btn" data-blog-filter="material">Material Kulit</button>
+            <button class="filter-btn" data-blog-filter="panduan">Panduan &amp; Harga</button>
+          </div>
+          <input type="search" id="blog-search" class="blog-search" placeholder="Cari artikel tas kulit..." aria-label="Cari artikel">
+        </div>
+
+                <div id="blog-grid" class="cards-grid">
+          <article class="product-card" data-blog-category="custom">
             <div class="product-thumb">
               <img src="assets/images/craftsmanship.jpg" alt="Jasa tas kulit custom Malang sesuai desain">
             </div>
@@ -73,7 +98,7 @@
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-blog-category="material">
             <div class="product-thumb">
               <img src="assets/images/leather-texture.jpg" alt="Karakter kulit sapi untuk tas custom">
             </div>
@@ -85,7 +110,7 @@
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-blog-category="custom">
             <div class="product-thumb">
               <img src="assets/images/mens-bag-v2.jpg" alt="Tas kulit custom dengan logo perusahaan">
             </div>
@@ -97,7 +122,7 @@
             </div>
           </article>
 
-          <article class="product-card">
+          <article class="product-card" data-blog-category="panduan">
             <div class="product-thumb">
               <img src="assets/images/tote-bag.jpg" alt="Konsultasi harga pembuatan tas kulit custom">
             </div>

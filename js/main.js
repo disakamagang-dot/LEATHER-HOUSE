@@ -174,4 +174,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12 });
     revealTargets.forEach((el) => observer.observe(el));
   }
+
+  // 10. Filter Kategori & Pencarian Artikel di Halaman Blog
+  const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
+  const blogCards = document.querySelectorAll('[data-blog-category]');
+  const blogSearch = document.getElementById('blog-search');
+  let activeBlogCat = 'all';
+
+  const filterBlog = () => {
+    const query = blogSearch ? blogSearch.value.trim().toLowerCase() : '';
+    blogCards.forEach((card) => {
+      const cat = card.getAttribute('data-blog-category') || '';
+      const text = card.textContent.toLowerCase();
+      const matchCat = activeBlogCat === 'all' || cat === activeBlogCat;
+      const matchQuery = !query || text.includes(query);
+      card.style.display = (matchCat && matchQuery) ? '' : 'none';
+    });
+  };
+
+  if (blogFilterBtns.length && blogCards.length) {
+    blogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        blogFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeBlogCat = btn.getAttribute('data-blog-filter');
+        filterBlog();
+      });
+    });
+  }
+  if (blogSearch && blogCards.length) {
+    blogSearch.addEventListener('input', filterBlog);
+  }
 });
