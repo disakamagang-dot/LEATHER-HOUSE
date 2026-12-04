@@ -1293,18 +1293,17 @@ main {
 }
 
 .marquee-item {
-  min-width: 180px;
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 20px 28px;
+  min-width: 150px;
+  background: transparent;
+  border: none;
+  padding: 12px 24px;
   text-align: center;
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-dark);
   filter: grayscale(100%);
-  opacity: 0.78;
+  opacity: 0.72;
   transition: var(--transition);
   flex-shrink: 0;
 }
