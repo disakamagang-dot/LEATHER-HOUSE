@@ -822,9 +822,19 @@ h3 {
 }
 
 .info-item p,
-.info-item a {
+.info-item a:not(.btn) {
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.info-card .btn-primary,
+.contact-form .btn-primary {
+  color: #FFFDF8;
+}
+
+.info-card .btn-primary:hover,
+.contact-form .btn-primary:hover {
+  color: #FFFDF8;
 }
 
 .contact-form {
