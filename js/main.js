@@ -167,8 +167,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 8. Floating WhatsApp Pop-up di pojok kanan bawah semua halaman
-  if (!document.querySelector('.floating-wa')) {
+  // 8. Floating WhatsApp Pop-up di pojok kanan bawah (kecuali halaman artikel yang sudah memiliki CTA sidebar)
+  if (!document.querySelector('.floating-wa') && !document.querySelector('.article-cta-box')) {
     const waBtn = document.createElement('a');
     waBtn.href = 'https://wa.me/6282131087971?text=Halo%20Leather%20House,%20saya%20ingin%20berkonsultasi%20mengenai%20tas%20kulit.';
     waBtn.target = '_blank';
