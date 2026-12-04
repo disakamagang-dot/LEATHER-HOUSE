@@ -1441,10 +1441,27 @@ main {
 
 .vm-statement {
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.1vw, 1.65rem);
-  line-height: 1.55;
+  font-size: clamp(1.08rem, 1.3vw, 1.25rem);
+  line-height: 1.7;
   color: var(--primary-dark);
   font-weight: 500;
+  max-width: 38ch;
+  margin-bottom: 24px;
+}
+
+.vm-footnote-line {
+  width: 100%;
+  max-width: 240px;
+  height: 1px;
+  background-color: var(--tan);
+  margin-bottom: 12px;
+}
+
+.vm-footnote {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--primary);
+  letter-spacing: 0.02em;
 }
 
 .vm-mission-col h2 {
