@@ -435,7 +435,6 @@ h3 {
   background: transparent;
 }
 
-/* HERO IMAGE — gerakan sinematik yang sangat perlahan */
 .home-page .hero-media video,
 .home-page .hero-media img {
   position: absolute;
@@ -443,39 +442,12 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
-  animation: elegantHeroZoom 30s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: heroZoom 18s ease-in-out infinite alternate;
 }
 
-@keyframes elegantHeroZoom {
-  from { transform: scale(1.02); }
-  to   { transform: scale(1.06); }
-}
-
-/* HERO CONTENT — muncul sekali, lembut, tanpa efek memantul */
-.home-page .hero-content .eyebrow,
-.home-page .hero-content h1,
-.home-page .hero-content p,
-.home-page .hero-content .hero-cta {
-  opacity: 0;
-  animation: elegantFadeUp 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.home-page .hero-content .eyebrow { animation-delay: 150ms; }
-.home-page .hero-content h1       { animation-delay: 300ms; }
-.home-page .hero-content p        { animation-delay: 450ms; }
-.home-page .hero-content .hero-cta { animation-delay: 600ms; }
-
-@keyframes elegantFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes heroZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
 }
 
 .home-page .hero-media::after {
@@ -623,13 +595,16 @@ h3 {
   position: relative;
   aspect-ratio: 4 / 3.5;
   overflow: hidden;
-  background-color: var(--beige);
+  background-color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .product-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.5s ease;
 }
 
@@ -1165,192 +1140,9 @@ main {
   flex-shrink: 0;
 }
 
-/* Carousel, Timeline, TOC & Testimonial Enhancements */
-.carousel-wrapper {
-  position: relative;
-}
-
-.carousel-track {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding-bottom: 8px;
-}
-
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel-track > * {
-  flex: 0 0 calc(33.333% - 16px);
-  scroll-snap-align: start;
-}
-
-@media (max-width: 900px) {
-  .carousel-track > * {
-    flex: 0 0 calc(50% - 12px);
-  }
-}
-
-@media (max-width: 600px) {
-  .carousel-track > * {
-    flex: 0 0 88%;
-  }
-}
-
-.carousel-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.carousel-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background-color: var(--white);
-  color: var(--primary-dark);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  transition: var(--transition);
-}
-
-.carousel-btn:hover {
-  background-color: var(--primary);
-  color: var(--white);
-  border-color: var(--primary);
-}
-
-/* Timeline (Proses Pemesanan) */
-.timeline-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  position: relative;
-}
-
-.timeline-step {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--primary);
-  border-radius: var(--radius-md);
-  padding: 32px 26px;
-  transition: var(--transition);
-}
-
-.timeline-step:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.timeline-num {
-  font-family: var(--font-heading);
-  font-size: 2.6rem;
-  font-weight: 700;
-  color: var(--tan);
-  line-height: 1;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 768px) {
-  .timeline-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Testimonial Card */
-.testimonial-card {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  transition: var(--transition);
-}
-
-.testimonial-card:hover {
-  border-color: var(--tan);
-  box-shadow: var(--shadow-hover);
-}
-
-.testimonial-stars {
-  color: var(--tan);
-  font-size: 0.95rem;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-/* Auto Table of Contents */
-.toc-box {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--tan);
-  border-radius: var(--radius-md);
-  padding: 20px;
-}
-
-.toc-box h4 {
-  font-size: 1.15rem;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.toc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.toc-list a {
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.4;
-  display: block;
-  padding: 4px 0;
-}
-
-.toc-list a:hover {
-  color: var(--primary-dark);
-}
-
-.toc-list a.toc-h3 {
-  padding-left: 14px;
-  font-size: 0.82rem;
-}
-
-/* Paket & Product Contain */
-.contain-thumb img {
-  object-fit: contain !important;
-  background-color: var(--cream);
-  padding: 10px;
-}
-/* Hormati pengaturan reduced motion milik pengunjung */
 @media (prefers-reduced-motion: reduce) {
-  .home-page .hero-media video,
-  .home-page .hero-media img,
-  .home-page .hero-content .eyebrow,
-  .home-page .hero-content h1,
-  .home-page .hero-content p,
-  .home-page .hero-content .hero-cta {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-    will-change: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -1440,6 +1232,146 @@ main {
   }
   .blog-featured-body {
     padding: 24px;
+  }
+}
+
+/* Carousel Controls */
+.carousel-wrapper {
+  position: relative;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--primary-dark);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.carousel-btn:hover {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* Partner / Mitra Logos */
+.partner-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.partner-item {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  transition: var(--transition);
+}
+
+.partner-item:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  border-color: var(--tan);
+}
+
+/* Step-by-step Editorial Timeline */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+.timeline-step {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  transition: var(--transition);
+}
+
+.timeline-step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.timeline-num {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--tan);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+/* Testimonial Stars */
+.testimonial-stars {
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+/* Auto Table of Contents */
+.toc-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.toc-box h4 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-list a {
+  font-size: 0.86rem;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.toc-list a.toc-h3 {
+  padding-left: 20px;
+  font-size: 0.82rem;
+}
+
+.toc-list a.active,
+.toc-list a:hover {
+  color: var(--primary-dark);
+  background-color: var(--beige);
+}
+
+@media (max-width: 768px) {
+  .partner-strip,
+  .timeline-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1561,269 +1493,5 @@ main {
   .values-grid,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-
-/* =========================================================
-   BERANDA — REVISI VISUAL EDITORIAL PREMIUM
-   Tidak mengubah konten, metadata, atau structured data.
-   ========================================================= */
-
-/* Collection cards: calm editorial presentation */
-.home-page .cards-grid {
-  gap: 22px;
-  align-items: stretch;
-}
-.home-page .product-card {
-  border: 1px solid rgba(111, 78, 55, 0.13);
-  border-radius: 5px;
-  box-shadow: 0 8px 28px rgba(54, 39, 29, 0.045);
-  transform: none;
-}
-.home-page .product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 38px rgba(54, 39, 29, 0.10);
-  border-color: rgba(139, 98, 72, 0.35);
-}
-.home-page .product-thumb {
-  aspect-ratio: 4 / 4.35;
-  background: #eee6dc;
-}
-.home-page .product-thumb img {
-  object-fit: cover;
-  object-position: center;
-  transition: transform 700ms cubic-bezier(.2,.65,.25,1);
-}
-.home-page .product-badge {
-  top: 16px;
-  left: 16px;
-  padding: 7px 12px;
-  border-radius: 2px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-size: .66rem;
-}
-.home-page .product-body {
-  padding: 23px 21px 24px;
-}
-.home-page .product-body h3 {
-  font-size: 1.42rem;
-  letter-spacing: -.015em;
-}
-.home-page .product-body p {
-  line-height: 1.75;
-}
-.home-page .product-price {
-  color: var(--primary-dark);
-  letter-spacing: .015em;
-}
-.home-page .product-body .btn {
-  align-self: flex-start;
-}
-
-/* About preview: balanced image and editorial copy */
-.home-page .split-grid {
-  gap: clamp(36px, 6vw, 82px);
-}
-.home-page .split-media {
-  aspect-ratio: 5 / 4;
-  border-radius: 3px;
-  box-shadow: 16px 16px 0 rgba(139, 98, 72, .10);
-}
-.home-page .split-media img {
-  object-fit: cover;
-  object-position: center;
-}
-.home-page .split-content h2 {
-  max-width: 520px;
-  font-size: clamp(2.3rem, 4vw, 3.6rem);
-  line-height: 1.08;
-}
-.home-page .split-content p {
-  line-height: 1.85;
-  max-width: 570px;
-}
-
-/* Portfolio preview: varied editorial gallery, no unwanted distortion */
-.home-page .gallery-grid {
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-.home-page .gallery-item {
-  aspect-ratio: 4 / 4.6;
-  border-radius: 3px;
-  background: #e9dfd3;
-}
-.home-page .gallery-item:first-child {
-  aspect-ratio: 4 / 5.1;
-}
-.home-page .gallery-item img {
-  object-fit: cover;
-  object-position: center;
-}
-.home-page .gallery-caption {
-  padding: 24px 18px 18px;
-  font-size: .82rem;
-  letter-spacing: .025em;
-}
-
-/* Testimonials: quiet, consistent cards */
-.home-page .reviews-grid {
-  gap: 18px;
-}
-.home-page .reviews-grid .value-card {
-  padding: 28px 26px;
-  border: 1px solid rgba(111, 78, 55, .13);
-  border-radius: 4px;
-  background: rgba(255, 253, 249, .78);
-  text-align: left;
-  box-shadow: 0 8px 24px rgba(54, 39, 29, .035);
-}
-.home-page .reviews-grid .value-card p {
-  line-height: 1.8;
-  color: var(--text);
-}
-.home-page .reviews-grid .value-card h3 {
-  margin-top: 22px;
-  font-family: var(--font-body);
-  font-size: .9rem !important;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.home-page .reviews-grid .value-card span {
-  font-size: .78rem !important;
-  letter-spacing: .04em;
-}
-
-/* FAQ: refined accordion appearance; JS controls which item is open */
-.home-page .faq-list {
-  max-width: 860px;
-  gap: 10px;
-}
-.home-page .faq-item {
-  border: 0;
-  border-bottom: 1px solid rgba(111, 78, 55, .22);
-  border-radius: 0;
-  background: transparent;
-}
-.home-page .faq-question {
-  padding: 22px 8px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--primary-dark);
-  gap: 20px;
-}
-.home-page .faq-question span {
-  flex: 0 0 30px;
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(111, 78, 55, .28);
-  border-radius: 50%;
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  font-weight: 400;
-  transition: transform .25s ease, background .25s ease, color .25s ease;
-}
-.home-page .faq-item.open .faq-question span {
-  background: var(--primary);
-  color: var(--white);
-  transform: rotate(45deg);
-}
-.home-page .faq-answer {
-  padding: 0 54px 22px 8px;
-  line-height: 1.8;
-  max-width: 760px;
-}
-
-/* Order steps: clear three-step sequence */
-.home-page .order-steps {
-  counter-reset: order-step;
-  gap: 18px;
-}
-.home-page .order-steps .value-card {
-  position: relative;
-  padding: 34px 28px 30px;
-  border: 1px solid rgba(111, 78, 55, .14);
-  border-radius: 3px;
-  background: rgba(255, 253, 249, .72);
-  text-align: left;
-  overflow: hidden;
-}
-.home-page .order-steps .value-card::before {
-  counter-increment: order-step;
-  content: "0" counter(order-step);
-  display: block;
-  margin-bottom: 26px;
-  color: var(--tan);
-  font-family: var(--font-heading);
-  font-size: 2.6rem;
-  line-height: 1;
-}
-.home-page .order-steps .value-card h3 {
-  font-size: 1.08rem;
-  line-height: 1.45;
-}
-.home-page .order-steps .value-card p {
-  line-height: 1.8;
-}
-
-/* More breathing room and restrained CTA finish */
-.home-page .section-header {
-  margin-bottom: 48px;
-}
-.home-page .cta-banner {
-  padding: clamp(64px, 8vw, 104px) 24px;
-}
-.home-page .cta-banner h2 {
-  max-width: 760px;
-  margin-inline: auto;
-  line-height: 1.1;
-}
-
-/* Tablet and mobile refinements */
-@media (max-width: 768px) {
-  .home-page .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-page .gallery-item:first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 10;
-  }
-  .home-page .gallery-item {
-    aspect-ratio: 4 / 4.7;
-  }
-  .home-page .split-media {
-    box-shadow: 9px 9px 0 rgba(139, 98, 72, .10);
-  }
-}
-@media (max-width: 540px) {
-  .home-page .product-thumb {
-    aspect-ratio: 4 / 4.2;
-  }
-  .home-page .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .home-page .gallery-item,
-  .home-page .gallery-item:first-child {
-    grid-column: auto;
-    aspect-ratio: 4 / 3.5;
-  }
-  .home-page .faq-question {
-    padding: 18px 2px;
-    font-size: .94rem;
-  }
-  .home-page .faq-answer {
-    padding: 0 42px 18px 2px;
-    font-size: .9rem;
-  }
-  .home-page .order-steps .value-card {
-    padding: 26px 22px;
   }
 }

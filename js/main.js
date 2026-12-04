@@ -68,8 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Akordeon FAQ (Single-Open Accordion: hanya 1 terbuka dalam satu waktu)
-  document.querySelectorAll('.faq-question').forEach((btn) => {
+  // 5. Akordeon FAQ (Single-Open Accordion: hanya satu terbuka dalam satu waktu)
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       if (!item) return;
@@ -116,44 +117,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Form tambah ulasan konsumen di halaman beranda
-  const reviewForm = document.getElementById('review-form');
-  const reviewsGrid = document.getElementById('reviews-grid');
-  if (reviewForm && reviewsGrid) {
-    reviewForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('review-name').value.trim();
-      const product = document.getElementById('review-product').value;
-      const text = document.getElementById('review-text').value.trim();
+  // 7. Daftar Isi Otomatis (Table of Contents) untuk halaman artikel
+  const articleBody = document.querySelector('.article-body');
+  const articleSidebar = document.querySelector('.article-sidebar');
+  if (articleBody && articleSidebar) {
+    const headings = articleBody.querySelectorAll('h2, h3');
+    if (headings.length) {
+      const tocBox = document.createElement('div');
+      tocBox.className = 'toc-box';
+      const tocTitle = document.createElement('h4');
+      tocTitle.textContent = 'Daftar Isi Artikel';
+      const tocList = document.createElement('ul');
+      tocList.className = 'toc-list';
 
-      if (!name || !text) {
-        alert('Mohon isi nama dan ulasan Anda.');
-        return;
-      }
+      headings.forEach((h, idx) => {
+        if (!h.id) h.id = `bagian-${idx + 1}`;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        if (h.tagName === 'H3') a.className = 'toc-h3';
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
 
-      const card = document.createElement('article');
-      card.className = 'value-card';
-      card.style.textAlign = 'left';
-
-      const quote = document.createElement('p');
-      quote.style.fontStyle = 'italic';
-      quote.style.marginBottom = '16px';
-      quote.textContent = `“${text}”`;
-
-      const author = document.createElement('h3');
-      author.style.fontSize = '1.15rem';
-      author.style.marginBottom = '4px';
-      author.textContent = name;
-
-      const prod = document.createElement('span');
-      prod.style.fontSize = '0.84rem';
-      prod.style.color = 'var(--muted)';
-      prod.textContent = product;
-
-      card.append(quote, author, prod);
-      reviewsGrid.appendChild(card);
-      reviewForm.reset();
-    });
+      tocBox.append(tocTitle, tocList);
+      articleSidebar.appendChild(tocBox);
+    }
   }
 
   // 8. Floating WhatsApp Pop-up di pojok kanan bawah semua halaman
@@ -212,39 +202,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (blogSearch && blogCards.length) {
     blogSearch.addEventListener('input', filterBlog);
-  }
-
-  // 11. Carousel Controls (Prev/Next)
-  document.querySelectorAll('[data-carousel]').forEach((wrapper) => {
-    const track = wrapper.querySelector('.carousel-track');
-    const prev = wrapper.querySelector('[data-carousel-prev]');
-    const next = wrapper.querySelector('[data-carousel-next]');
-    if (!track) return;
-    const step = () => Math.max(280, track.clientWidth * 0.75);
-    if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-  });
-
-  // 12. Auto Table of Contents (Daftar Isi Otomatis dari H2 & H3 pada Artikel)
-  const tocContainer = document.getElementById('auto-toc');
-  const articleBody = document.querySelector('.article-body');
-  if (tocContainer && articleBody) {
-    const headings = articleBody.querySelectorAll('h2, h3');
-    if (headings.length) {
-      const list = document.createElement('ul');
-      list.className = 'toc-list';
-      headings.forEach((h, idx) => {
-        if (!h.id) h.id = `bagian-${idx + 1}`;
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = `#${h.id}`;
-        a.textContent = h.textContent;
-        if (h.tagName === 'H3') a.className = 'toc-h3';
-        li.appendChild(a);
-        list.appendChild(li);
-      });
-      tocContainer.innerHTML = '<h4>Daftar Isi</h4>';
-      tocContainer.appendChild(list);
-    }
   }
 });
