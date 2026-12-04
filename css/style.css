@@ -1623,8 +1623,6 @@ main {
   background-color: var(--white);
   border: 1px solid var(--border);
   font-size: 0.94rem;
-  display: block;
-  overflow-x: auto;
 }
 
 .article-table th,
