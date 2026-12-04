@@ -1419,7 +1419,17 @@ main {
   background-color: var(--beige);
 }
 
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
 @media (max-width: 768px) {
+  .vision-mission-grid {
+    grid-template-columns: 1fr;
+  }
   .partner-strip,
   .timeline-grid {
     grid-template-columns: 1fr;
