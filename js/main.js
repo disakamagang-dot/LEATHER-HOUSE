@@ -68,13 +68,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Akordeon FAQ (buka/tutup jawaban pertanyaan umum)
+  // 5. Akordeon FAQ (Single-Open Accordion: hanya 1 terbuka dalam satu waktu)
   document.querySelectorAll('.faq-question').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       if (!item) return;
-      const isOpen = item.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach((openItem) => {
+        openItem.classList.remove('open');
+        const q = openItem.querySelector('.faq-question');
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 
@@ -204,5 +212,39 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (blogSearch && blogCards.length) {
     blogSearch.addEventListener('input', filterBlog);
+  }
+
+  // 11. Carousel Controls (Prev/Next)
+  document.querySelectorAll('[data-carousel]').forEach((wrapper) => {
+    const track = wrapper.querySelector('.carousel-track');
+    const prev = wrapper.querySelector('[data-carousel-prev]');
+    const next = wrapper.querySelector('[data-carousel-next]');
+    if (!track) return;
+    const step = () => Math.max(280, track.clientWidth * 0.75);
+    if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+
+  // 12. Auto Table of Contents (Daftar Isi Otomatis dari H2 & H3 pada Artikel)
+  const tocContainer = document.getElementById('auto-toc');
+  const articleBody = document.querySelector('.article-body');
+  if (tocContainer && articleBody) {
+    const headings = articleBody.querySelectorAll('h2, h3');
+    if (headings.length) {
+      const list = document.createElement('ul');
+      list.className = 'toc-list';
+      headings.forEach((h, idx) => {
+        if (!h.id) h.id = `bagian-${idx + 1}`;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        if (h.tagName === 'H3') a.className = 'toc-h3';
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      tocContainer.innerHTML = '<h4>Daftar Isi</h4>';
+      tocContainer.appendChild(list);
+    }
   }
 });
