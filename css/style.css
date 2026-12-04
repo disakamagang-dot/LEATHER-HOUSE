@@ -1419,11 +1419,77 @@ main {
   background-color: var(--beige);
 }
 
-.vision-mission-grid {
+/* Asymmetric Editorial Vision & Mission */
+.editorial-vm-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  align-items: stretch;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.vm-vision-col h2 {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  margin-bottom: 18px;
+}
+
+.vm-divider {
+  width: 52px;
+  height: 2px;
+  background-color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.vm-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+  line-height: 1.55;
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.vm-mission-col h2 {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  margin-bottom: 24px;
+}
+
+.vm-mission-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-mission-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.vm-mission-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.vm-num {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tan);
+  line-height: 1;
+}
+
+.vm-mission-item p {
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .editorial-vm-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
 }
 
 @media (max-width: 768px) {
