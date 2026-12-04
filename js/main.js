@@ -149,6 +149,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       tocBox.append(tocTitle, tocList);
       articleSidebar.appendChild(tocBox);
+
+      // Highlight bagian Daftar Isi yang sedang dibaca
+      if ('IntersectionObserver' in window) {
+        const tocLinks = tocList.querySelectorAll('a');
+        const headingObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        headings.forEach((h) => headingObserver.observe(h));
+      }
     }
   }
 
