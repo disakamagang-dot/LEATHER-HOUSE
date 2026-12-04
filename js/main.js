@@ -78,11 +78,17 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.faq-item.open').forEach((openItem) => {
         openItem.classList.remove('open');
         const q = openItem.querySelector('.faq-question');
-        if (q) q.setAttribute('aria-expanded', 'false');
+        if (q) {
+          q.setAttribute('aria-expanded', 'false');
+          const icon = q.querySelector('span');
+          if (icon) icon.textContent = '+';
+        }
       });
       if (!wasOpen) {
         item.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
+        const icon = btn.querySelector('span');
+        if (icon) icon.textContent = '−';
       }
     });
   });

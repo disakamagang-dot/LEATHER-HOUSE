@@ -1268,6 +1268,53 @@ main {
   border-color: var(--primary);
 }
 
+/* Infinite Horizontal Partner Marquee */
+.marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 12px 0;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  min-width: 180px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px 28px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  filter: grayscale(100%);
+  opacity: 0.78;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.marquee-item:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  border-color: var(--tan);
+}
+
 /* Partner / Mitra Logos */
 .partner-strip {
   display: grid;
