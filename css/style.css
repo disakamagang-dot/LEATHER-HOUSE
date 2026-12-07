@@ -1795,21 +1795,47 @@ main {
 
 @media (max-width: 768px) {
   .home-page .hero {
-    min-height: 62vh;
-    padding: 104px 0 48px;
-    background-color: var(--primary-dark);
+    min-height: auto;
+    padding: 108px 0 48px;
+    background: var(--cream);
+    display: block;
+  }
+  .home-page .hero-media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: 28px;
+    border-radius: var(--radius-md);
+    background-color: var(--beige);
+  }
+  .home-page .hero-media::after {
+    display: none;
   }
   .home-page .hero-media img {
+    position: static;
     object-fit: contain;
-    object-position: center bottom;
     animation: none;
   }
+  .home-page .hero-content h1 {
+    color: var(--primary-dark);
+  }
+  .home-page .hero-content p {
+    color: var(--muted);
+  }
+  .home-page .hero-cta .btn-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
   .footer-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px 16px;
+  }
+  .footer-col:first-child,
+  .footer-col:nth-child(4) {
+    grid-column: 1 / -1;
   }
   .footer-col {
-    padding-bottom: 20px;
+    padding-bottom: 18px;
     border-bottom: 1px solid rgba(243, 232, 218, 0.12);
   }
   .footer-col:last-child {
