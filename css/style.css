@@ -1696,7 +1696,7 @@ main {
 @media (max-width: 768px) {
   .nav-links {
     position: fixed;
-    top: 78px;
+    top: 88px;
     left: 0;
     right: 0;
     background-color: var(--cream);
@@ -1704,13 +1704,25 @@ main {
     padding: 24px;
     gap: 18px;
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 28px rgba(53, 35, 24, 0.12);
     display: none;
+    z-index: 999;
   }
   .nav-links.open {
     display: flex;
   }
+  .home-page .site-header:not(.scrolled) .nav-links.open a {
+    color: var(--primary-dark);
+  }
+  .home-page .site-header:not(.scrolled) .nav-links.open a.active {
+    color: var(--primary);
+  }
   .hamburger {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
   }
   .nav-actions .btn {
     display: none;
