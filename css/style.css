@@ -1795,7 +1795,7 @@ main {
 
 @media (max-width: 768px) {
   .home-page .hero {
-    min-height: 86vh;
+    min-height: 100vh;
     padding: 110px 0 64px;
   }
   .home-page .hero-media img {
