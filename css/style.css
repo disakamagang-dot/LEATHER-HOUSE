@@ -1724,6 +1724,24 @@ main {
     align-items: center;
     justify-content: center;
   }
+  .brand-logo {
+    font-size: 1.35rem;
+    margin-left: 0;
+    gap: 8px;
+  }
+  .brand-logo img {
+    height: 40px;
+  }
+  .blog-search {
+    width: 100%;
+    min-width: 0;
+  }
+  .floating-wa {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
   .nav-actions .btn {
     display: none;
   }
