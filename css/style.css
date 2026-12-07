@@ -1906,11 +1906,11 @@ main {
   }
   .product-body h3,
   .value-card h3 {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--primary-dark);
     line-height: 1.4;
-    min-height: 45px;
+    min-height: 50px;
     margin-bottom: 8px;
   }
   .product-price {
