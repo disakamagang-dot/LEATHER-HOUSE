@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -85,7 +85,10 @@
     <!-- 2. Galeri Hasil Karya & Filter Kategori -->
     <section class="section section-cream">
       <div class="container">
-        <div class="filter-bar" role="group" aria-label="Filter kategori koleksi">
+        <div style="text-align: center;">
+          <button type="button" class="portfolio-filter-toggle btn btn-outline btn-sm" aria-expanded="false" aria-controls="portfolio-filter-bar">&#9776; Pilih Kategori</button>
+        </div>
+        <div id="portfolio-filter-bar" class="filter-bar" role="group" aria-label="Filter kategori koleksi">
           <button class="filter-btn active" data-filter="all">Semua Koleksi</button>
           <button class="filter-btn" data-filter="tote">Tas Tote</button>
           <button class="filter-btn" data-filter="sling">Tas Selempang</button>

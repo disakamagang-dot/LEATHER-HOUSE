@@ -35,7 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Filter kategori produk pada halaman Portofolio
+  // 3. Filter kategori produk pada halaman Portofolio (+ toggle mobile)
+  const filterToggle = document.querySelector('.portfolio-filter-toggle');
+  const filterBar = document.querySelector('.filter-bar');
+  if (filterToggle && filterBar) {
+    filterToggle.addEventListener('click', () => {
+      const isOpen = filterBar.classList.toggle('open');
+      filterToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
   const filterBtns = document.querySelectorAll('.filter-btn');
   const filterItems = document.querySelectorAll('[data-category]');
   if (filterBtns.length && filterItems.length) {
@@ -49,6 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
           const categories = (item.getAttribute('data-category') || '').split(' ');
           item.style.display = (target === 'all' || categories.includes(target)) ? '' : 'none';
         });
+
+        if (filterBar && filterToggle) {
+          filterBar.classList.remove('open');
+          filterToggle.setAttribute('aria-expanded', 'false');
+        }
       });
     });
   }
