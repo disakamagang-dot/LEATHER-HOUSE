@@ -1903,7 +1903,21 @@ main {
   }
   .product-body h3,
   .value-card h3 {
-    font-size: 1.05rem;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.25;
+  }
+  .product-price {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .product-body .btn-sm {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    width: 100%;
   }
   .product-body p,
   .value-card p {
