@@ -1795,43 +1795,13 @@ main {
 
 @media (max-width: 768px) {
   .home-page .hero {
-    min-height: auto;
-    padding: 108px 0 48px;
-    background: var(--cream);
-    display: block;
-  }
-  .home-page .hero-media {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    margin-top: 24px;
-    border-radius: var(--radius-md);
-    background: transparent;
-  }
-  .home-page .hero-media::after {
-    display: none;
+    min-height: 86vh;
+    padding: 110px 0 64px;
   }
   .home-page .hero-media img {
-    position: static;
-    width: 100%;
-    height: auto;
     object-fit: cover;
     object-position: center 55%;
-    display: block;
-    border-radius: var(--radius-md);
     animation: none;
-  }
-  .home-page .hero-content h1 {
-    color: var(--primary-dark);
-  }
-  .home-page .hero-content p {
-    color: var(--muted);
-  }
-  .home-page .hero-cta .btn-outline {
-    border-color: var(--primary);
-    color: var(--primary);
   }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr) !important;
