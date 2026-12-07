@@ -1795,12 +1795,26 @@ main {
 
 @media (max-width: 768px) {
   .home-page .hero {
-    min-height: 78vh;
-    padding: 110px 0 64px;
+    min-height: 62vh;
+    padding: 104px 0 48px;
+    background-color: var(--primary-dark);
   }
   .home-page .hero-media img {
-    object-position: center 35%;
+    object-fit: contain;
+    object-position: center bottom;
     animation: none;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+  .footer-col {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(243, 232, 218, 0.12);
+  }
+  .footer-col:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
   .reviews-slider {
     display: flex !important;
