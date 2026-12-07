@@ -1794,6 +1794,26 @@ main {
 }
 
 @media (max-width: 768px) {
+  .home-page .hero {
+    min-height: 78vh;
+    padding: 110px 0 64px;
+  }
+  .home-page .hero-media img {
+    object-position: center 35%;
+    animation: none;
+  }
+  .reviews-slider {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reviews-slider > * {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+  }
   .portfolio-filter-toggle {
     display: inline-flex;
   }
