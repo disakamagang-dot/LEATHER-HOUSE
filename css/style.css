@@ -1620,9 +1620,28 @@ main {
 @media (max-width: 768px) {
   .article-layout {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
-  .article-sidebar {
+  .article-sidebar,
+  .article-sidebar-col {
+    position: static !important;
+    top: auto !important;
+  }
+  .article-body {
+    max-width: 100%;
+  }
+  .article-featured-img,
+  .article-featured-img img {
     position: static;
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
