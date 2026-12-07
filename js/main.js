@@ -251,4 +251,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (blogSearch && blogCards.length) {
     blogSearch.addEventListener('input', filterBlog);
   }
+
+  // 11. Navigasi Tombol Slider Ulasan Pelanggan
+  const reviewsSlider = document.getElementById('reviews-grid');
+  const revPrev = document.getElementById('reviews-prev');
+  const revNext = document.getElementById('reviews-next');
+  if (reviewsSlider && revPrev && revNext) {
+    revPrev.addEventListener('click', () => {
+      reviewsSlider.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+    revNext.addEventListener('click', () => {
+      reviewsSlider.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+  }
 });
