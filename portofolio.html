@@ -47,8 +47,141 @@
     ]
   }
   </script>
+  <style>
+    /* Scoped Portfolio Page Refinements */
+    .portfolio-page .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .portfolio-page .product-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFDF8;
+      border: 1px solid rgba(53, 35, 24, 0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .portfolio-page .product-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #FAF6EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .portfolio-page .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .portfolio-page .product-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px;
+    }
+
+    .portfolio-page .product-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .portfolio-page .product-body p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .portfolio-page .product-body .btn {
+      margin-top: auto;
+      width: 100%;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 991px) {
+      .portfolio-page .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .portfolio-page .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .portfolio-page .product-thumb {
+        aspect-ratio: 1 / 1;
+        padding: 8px;
+      }
+
+      .portfolio-page .product-body {
+        padding: 12px;
+      }
+
+      .portfolio-page .product-body h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+
+      .portfolio-page .product-body p {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+
+      .portfolio-page .product-body .btn {
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .portfolio-page .products-grid {
+        gap: 10px;
+      }
+
+      .portfolio-page .product-body {
+        padding: 10px;
+      }
+
+      .portfolio-page .product-body h3 {
+        font-size: 0.98rem;
+      }
+
+      .portfolio-page .product-body p {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="portfolio-page">
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo"><img src="assets/images/logo.png" alt="Logo Leather House"><span>LEATHER HOUSE</span></a>
