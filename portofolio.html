@@ -74,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 0;
       overflow: hidden;
     }
 
@@ -90,12 +90,24 @@
       overflow: hidden;
     }
 
-    .portfolio-page .product-thumb img {
+    .portfolio-page .product-thumb img,
+    .portfolio-page .split-media img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       display: block;
+    }
+
+    .portfolio-page .portfolio-filter-wrap {
+      display: flex !important;
+      justify-content: flex-end !important;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-page .portfolio-filter-toggle {
+      margin-left: auto;
     }
 
     .portfolio-page .product-body {
@@ -233,7 +245,7 @@
 
       .portfolio-page .cards-grid-3 .product-thumb {
         aspect-ratio: 1 / 1;
-        padding: 4px;
+        padding: 0;
       }
 
       .portfolio-page .values-grid .product-thumb {
@@ -323,7 +335,7 @@
     <!-- 2. Galeri Hasil Karya & Filter Kategori -->
     <section class="section section-cream">
       <div class="container">
-        <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+        <div class="portfolio-filter-wrap">
           <button type="button" class="portfolio-filter-toggle btn btn-outline btn-sm" aria-expanded="false" aria-controls="portfolio-filter-bar">&#9776; Pilih Kategori</button>
         </div>
         <div id="portfolio-filter-bar" class="filter-bar" role="group" aria-label="Filter kategori koleksi">
