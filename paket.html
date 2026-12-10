@@ -47,8 +47,37 @@
     ]
   }
   </script>
+  <style>
+    /* Scoped Paket Page Refinements */
+    .paket-page .product-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    .paket-page .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: center;
+      display: block;
+    }
+
+    .paket-page .product-body .btn {
+      background-color: var(--primary, #69452F);
+      color: #FFFFFF;
+      border-color: var(--primary, #69452F);
+    }
+
+    .paket-page .product-body .btn:hover {
+      background-color: var(--primary-dark, #352318);
+      border-color: var(--primary-dark, #352318);
+      color: #FFFFFF;
+    }
+  </style>
 </head>
-<body>
+<body class="paket-page">
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo"><img src="assets/images/logo.png" alt="Logo Leather House"><span>LEATHER HOUSE</span></a>
