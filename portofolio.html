@@ -49,7 +49,7 @@
   </script>
   <style>
     /* Scoped Portfolio Page Refinements */
-    .portfolio-page .products-grid {
+    .portfolio-page .cards-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
@@ -66,7 +66,7 @@
       height: 100%;
     }
 
-    .portfolio-page .product-thumb {
+    .portfolio-page .cards-grid-3 .product-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -74,7 +74,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .portfolio-page .values-grid .product-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #FAF6EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       overflow: hidden;
     }
 
@@ -119,25 +131,114 @@
       text-align: center;
       padding: 10px 14px;
       font-size: 0.9rem;
-      line-height: 1.25;
+      line-height: 1.3;
+      white-space: normal;
+      word-break: normal;
+    }
+
+    /* Guide Carousel / Slider */
+    .guide-slider-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-slider-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px 12px;
+    }
+
+    .guide-slider-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .guide-slider-track .timeline-step {
+      flex: 0 0 calc((100% - 40px) / 3);
+      scroll-snap-align: start;
+      min-width: 0;
+    }
+
+    .guide-slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .guide-slider-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(53, 35, 24, 0.22);
+      background: #FFFDF8;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .guide-slider-btn:hover {
+      background: var(--primary-dark);
+      color: #FFFDF8;
+    }
+
+    .guide-slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(53, 35, 24, 0.25);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .guide-slider-dot.active {
+      background: var(--primary-dark);
+      transform: scale(1.25);
     }
 
     @media (max-width: 991px) {
-      .portfolio-page .products-grid {
+      .portfolio-page .cards-grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
+      }
+
+      .guide-slider-track .timeline-step {
+        flex: 0 0 calc((100% - 20px) / 2);
       }
     }
 
     @media (max-width: 767px) {
-      .portfolio-page .products-grid {
+      .portfolio-page .cards-grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
 
-      .portfolio-page .product-thumb {
+      .portfolio-page .cards-grid-3 .product-thumb {
         aspect-ratio: 1 / 1;
-        padding: 8px;
+        padding: 4px;
+      }
+
+      .portfolio-page .values-grid .product-thumb {
+        aspect-ratio: 4 / 3;
+        padding: 0;
       }
 
       .portfolio-page .product-body {
@@ -150,20 +251,24 @@
       }
 
       .portfolio-page .product-body p {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         line-height: 1.45;
         margin-bottom: 12px;
       }
 
       .portfolio-page .product-body .btn {
-        min-height: 38px;
+        min-height: 40px;
         padding: 8px 10px;
-        font-size: 0.82rem;
+        font-size: 0.84rem;
+      }
+
+      .guide-slider-track .timeline-step {
+        flex: 0 0 100%;
       }
     }
 
     @media (max-width: 359px) {
-      .portfolio-page .products-grid {
+      .portfolio-page .cards-grid-3 {
         gap: 10px;
       }
 
@@ -176,7 +281,7 @@
       }
 
       .portfolio-page .product-body p {
-        font-size: 0.78rem;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -218,7 +323,7 @@
     <!-- 2. Galeri Hasil Karya & Filter Kategori -->
     <section class="section section-cream">
       <div class="container">
-        <div style="text-align: center;">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
           <button type="button" class="portfolio-filter-toggle btn btn-outline btn-sm" aria-expanded="false" aria-controls="portfolio-filter-bar">&#9776; Pilih Kategori</button>
         </div>
         <div id="portfolio-filter-bar" class="filter-bar" role="group" aria-label="Filter kategori koleksi">
@@ -422,29 +527,79 @@
           <h2>Panduan Memilih Tas Sesuai Kebutuhan</h2>
           <p>Referensi ringkas untuk membantu Anda menentukan kategori tas yang paling sesuai dengan aktivitas sehari-hari.</p>
         </div>
-        <div class="cards-grid-3">
-          <article class="timeline-step">
-            <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <div class="guide-slider-wrap">
+          <div class="guide-slider-track" id="guideSliderTrack">
+            <article class="timeline-step">
+              <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </div>
+              <h3>Tas Tote dan Tas Kerja</h3>
+              <p>Dirancang untuk aktivitas sehari-hari, pekerjaan kantor, dan membawa perlengkapan kerja dengan tampilan yang tetap rapi.</p>
+            </article>
+            <article class="timeline-step">
+              <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <h3>Tas Selempang dan Dompet</h3>
+              <p>Pilihan praktis dan ringkas untuk membawa barang pribadi seperti ponsel, kartu, dan kunci saat bepergian.</p>
+            </article>
+            <article class="timeline-step">
+              <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <h3>Tas Ransel dan Pesanan Khusus</h3>
+              <p>Sesuai untuk membawa perlengkapan lebih banyak serta pilihan penyesuaian desain, ukuran, dan kompartemen sesuai kebutuhan.</p>
+            </article>
+          </div>
+          <div class="guide-slider-controls">
+            <button type="button" class="guide-slider-btn" id="guidePrevBtn" aria-label="Panduan sebelumnya">&#8249;</button>
+            <div class="guide-slider-dots" id="guideSliderDots" aria-label="Indikator slide panduan">
+              <button type="button" class="guide-slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="guide-slider-dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="guide-slider-dot" data-slide="2" aria-label="Slide 3"></button>
             </div>
-            <h3>Tas Tote dan Tas Kerja</h3>
-            <p>Dirancang untuk aktivitas sehari-hari, pekerjaan kantor, dan membawa perlengkapan kerja dengan tampilan yang tetap rapi.</p>
-          </article>
-          <article class="timeline-step">
-            <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            </div>
-            <h3>Tas Selempang dan Dompet</h3>
-            <p>Pilihan praktis dan ringkas untuk membawa barang pribadi seperti ponsel, kartu, dan kunci saat bepergian.</p>
-          </article>
-          <article class="timeline-step">
-            <div class="value-icon" style="margin: 0 0 14px;" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            </div>
-            <h3>Tas Ransel dan Pesanan Khusus</h3>
-            <p>Sesuai untuk membawa perlengkapan lebih banyak serta pilihan penyesuaian desain, ukuran, dan kompartemen sesuai kebutuhan.</p>
-          </article>
+            <button type="button" class="guide-slider-btn" id="guideNextBtn" aria-label="Panduan berikutnya">&#8250;</button>
+          </div>
         </div>
+        <script>
+          (function () {
+            var track = document.getElementById('guideSliderTrack');
+            var prevBtn = document.getElementById('guidePrevBtn');
+            var nextBtn = document.getElementById('guideNextBtn');
+            var dots = document.querySelectorAll('#guideSliderDots .guide-slider-dot');
+            if (!track || !prevBtn || !nextBtn) return;
+
+            function getStepWidth() {
+              var first = track.querySelector('.timeline-step');
+              return first ? first.getBoundingClientRect().width + 20 : track.clientWidth;
+            }
+
+            function updateDots() {
+              var step = getStepWidth();
+              var idx = Math.round(track.scrollLeft / step);
+              dots.forEach(function (dot, i) {
+                dot.classList.toggle('active', i === idx);
+              });
+            }
+
+            prevBtn.addEventListener('click', function () {
+              track.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+            });
+
+            nextBtn.addEventListener('click', function () {
+              track.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+            });
+
+            dots.forEach(function (dot) {
+              dot.addEventListener('click', function () {
+                var idx = parseInt(dot.getAttribute('data-slide'), 10) || 0;
+                track.scrollTo({ left: idx * getStepWidth(), behavior: 'smooth' });
+              });
+            });
+
+            track.addEventListener('scroll', updateDots, { passive: true });
+          })();
+        </script>
       </div>
     </section>
 
