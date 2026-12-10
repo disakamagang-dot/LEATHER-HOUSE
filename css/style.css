@@ -1915,3 +1915,30 @@ main {
     font-size: 0.82rem;
   }
 }
+
+/* Unified Card Button Styling Across All Pages */
+.product-card .btn,
+.article-card .btn,
+.blog-card .btn,
+.value-card .btn,
+.package-card .btn,
+.card .btn {
+  background-color: var(--primary, #69452F) !important;
+  color: #FFFFFF !important;
+  border-color: var(--primary, #69452F) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.product-card .btn:hover,
+.article-card .btn:hover,
+.blog-card .btn:hover,
+.value-card .btn:hover,
+.package-card .btn:hover,
+.card .btn:hover {
+  background-color: var(--primary-dark, #352318) !important;
+  border-color: var(--primary-dark, #352318) !important;
+  color: #FFFFFF !important;
+}
