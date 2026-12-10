@@ -18,8 +18,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Scoped Paket Detail Page Refinements */
+    .paket-detail-page .split-media {
+      padding: 0 !important;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .paket-detail-page .split-media img {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .paket-detail-page .other-packages-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .paket-detail-page .other-packages-actions .btn {
+      min-width: 220px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0 !important;
+    }
+
+    @media (max-width: 767px) {
+      .paket-detail-page .split-media img {
+        max-height: 420px;
+      }
+
+      .paket-detail-page .other-packages-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .paket-detail-page .other-packages-actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="paket-detail-page">
   <header class="site-header">
     <div class="container navbar">
       <a href="../index.html" class="brand-logo"><img src="../assets/images/logo.png" alt="Logo Leather House"><span>LEATHER HOUSE</span></a>
@@ -84,7 +138,7 @@
           <span class="eyebrow">PAKET LAINNYA</span>
           <h2>Jelajahi Pilihan Paket Lainnya</h2>
         </div>
-        <div style="text-align: center;">
+        <div class="other-packages-actions">
           <a href="koleksi-klasik.html" class="btn btn-outline" style="margin-right: 10px;">Lihat Koleksi Klasik</a>
           <a href="../paket.html" class="btn btn-primary">Semua Paket Koleksi</a>
         </div>
