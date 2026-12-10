@@ -21,8 +21,11 @@
   <style>
     /* Scoped Paket Detail Page Refinements */
     .paket-detail-page .split-media {
-      padding: 0 !important;
+      padding: 8px !important;
       width: 100%;
+      height: auto !important;
+      min-height: 0 !important;
+      background-color: #FAF6EE !important;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -30,10 +33,12 @@
     }
 
     .paket-detail-page .split-media img {
-      width: 100%;
-      height: auto;
-      max-height: 520px;
-      object-fit: contain;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 560px !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      transform: none !important;
       display: block;
     }
 
