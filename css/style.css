@@ -1950,12 +1950,12 @@ main {
     flex-direction: column;
     min-height: 100svh;
     min-height: 100vh;
-    padding: 96px 0 36px !important;
+    padding: 108px 0 44px !important;
   }
 
   .home-page .hero-media img {
     object-fit: cover;
-    object-position: center 45%;
+    object-position: center 48%;
   }
 
   .home-page .hero-grid {
@@ -1971,8 +1971,39 @@ main {
     justify-content: flex-start;
   }
 
+  .home-page .hero-content .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .home-page .hero-content h1 {
+    font-size: 1.95rem;
+    line-height: 1.18;
+    margin-bottom: 12px;
+    max-width: 340px;
+  }
+
+  .home-page .hero-content p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    max-width: 340px;
+    margin-bottom: 0;
+  }
+
   .home-page .hero-content .hero-cta {
     margin-top: auto;
     padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .home-page .hero-content .hero-cta .btn {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
 }
