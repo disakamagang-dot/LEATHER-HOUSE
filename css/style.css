@@ -1942,3 +1942,37 @@ main {
   border-color: var(--primary-dark, #352318) !important;
   color: #FFFFFF !important;
 }
+
+/* Mobile Hero Layout: Text Top, Bag Open in Middle, Buttons Bottom */
+@media (max-width: 768px) {
+  .home-page .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    min-height: 100vh;
+    padding: 96px 0 36px !important;
+  }
+
+  .home-page .hero-media img {
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .home-page .hero-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-page .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .home-page .hero-content .hero-cta {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+}
