@@ -1950,7 +1950,7 @@ main {
     flex-direction: column;
     min-height: 100svh;
     min-height: 100vh;
-    padding: 104px 0 84px !important;
+    padding: 104px 0 120px !important;
   }
 
   .home-page .hero-media img {
