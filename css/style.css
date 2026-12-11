@@ -2022,3 +2022,46 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* Desktop Hero Layout (>= 1024px): Text Left, Bag Dominant Right */
+@media (min-width: 1024px) {
+  .home-page .hero {
+    padding-top: 128px;
+    padding-bottom: 88px;
+  }
+
+  .home-page .hero-media img {
+    object-fit: cover;
+    object-position: 68% center;
+  }
+
+  .home-page .hero-content {
+    max-width: 480px;
+    margin-right: auto;
+  }
+
+  .home-page .hero-content .eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .home-page .hero-content h1 {
+    margin-bottom: 18px;
+  }
+
+  .home-page .hero-content p {
+    max-width: 440px;
+    margin-bottom: 0;
+  }
+
+  .home-page .hero-content .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .home-page .hero-content .hero-cta .btn {
+    padding: 13px 24px;
+    font-size: 0.95rem;
+  }
+}
